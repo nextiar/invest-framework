@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 import streamlit as st
 from webapp.components.styles import inject
 
-st.set_page_config(page_title="Screener · Invest", page_icon="🔎", layout="wide")
+st.set_page_config(page_title="Screener · Invest", page_icon="🔎", layout="wide", initial_sidebar_state="expanded")
 inject()
 
 st.markdown('<p class="page-title">🔎 Screener</p>', unsafe_allow_html=True)

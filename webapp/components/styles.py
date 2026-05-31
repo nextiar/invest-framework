@@ -13,7 +13,21 @@ html, body, [class*="css"] {
 }
 
 /* ── Hide Streamlit chrome ─────────────────────────── */
-#MainMenu, footer, header { visibility: hidden; }
+footer, #MainMenu { visibility: hidden; }
+[data-testid="stToolbar"],
+[data-testid="stStatusWidget"],
+[data-testid="stMainMenuButton"],
+[data-testid="stToolbarActions"] { display: none !important; }
+
+/* Sidebar toggle buttons — styled nicely */
+[data-testid="stExpandSidebarButton"] button,
+[data-testid="stSidebarCollapseButton"] button {
+    background: #FFFFFF !important;
+    border-radius: 50% !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.14) !important;
+    border: 1px solid #E5E5EA !important;
+    color: #1D1D1F !important;
+}
 .block-container {
     padding-top: 2rem;
     padding-bottom: 2rem;
@@ -178,6 +192,29 @@ hr {
 .fund-value.green { color: #34C759; }
 .fund-value.red   { color: #FF3B30; }
 
+/* ── Top nav bar ───────────────────────────────────── */
+.inv-nav {
+    display: flex;
+    gap: 0.3rem;
+    align-items: center;
+    margin-bottom: 1.2rem;
+    background: #FFFFFF;
+    border-radius: 980px;
+    padding: 0.35rem 0.7rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    width: fit-content;
+}
+.inv-nav a {
+    text-decoration: none;
+    color: #1D1D1F;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 0.25rem 0.7rem;
+    border-radius: 980px;
+    transition: background 0.15s;
+}
+.inv-nav a:hover { background: #F2F2F7; }
+
 /* ── Page title ────────────────────────────────────── */
 .page-title {
     font-size: 2rem;
@@ -195,9 +232,28 @@ hr {
 """
 
 
+
+_PAGES = [
+    ("Home.py",            "🏠 Home"),
+    ("pages/1_Signals.py",  "📊 Signals"),
+    ("pages/2_Analyze.py",  "🔬 Analyze"),
+    ("pages/3_Screener.py", "🔎 Screener"),
+    ("pages/4_Portfolio.py","💼 Portfolio"),
+]
+
+
 def inject(title: str = "", subtitle: str = "") -> None:
-    """Inject Apple CSS and optional page title into the current page."""
+    """Inject Apple CSS, top nav bar (st.page_link), and optional page title."""
     st.markdown(APPLE_CSS, unsafe_allow_html=True)
+
+    # Top navigation pill bar using native Streamlit page links
+    cols = st.columns(len(_PAGES))
+    for col, (path, label) in zip(cols, _PAGES):
+        with col:
+            st.page_link(path, label=label, use_container_width=True)
+
+    st.markdown("<div style='margin-bottom:0.5rem'></div>", unsafe_allow_html=True)
+
     if title:
         st.markdown(
             f'<p class="page-title">{title}</p>'

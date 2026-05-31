@@ -7,7 +7,7 @@ import streamlit as st
 
 from webapp.components.styles import inject
 
-st.set_page_config(page_title="Analyze · Invest", page_icon="🔬", layout="wide")
+st.set_page_config(page_title="Analyze · Invest", page_icon="🔬", layout="wide", initial_sidebar_state="expanded")
 inject()
 
 st.markdown('<p class="page-title">🔬 Analyze</p>', unsafe_allow_html=True)
