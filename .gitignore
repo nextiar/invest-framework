@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# uv
+uv.lock
+
+# Secrets & credentials — NEVER commit
+.env
+*.env
+
+# Portfolio state (contains your real positions)
+portfolio.json
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+.claude/

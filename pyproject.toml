@@ -1,0 +1,25 @@
+[project]
+name = "invest-framework"
+version = "0.1.0"
+description = "Semi-automated investment framework for Korean stock market"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "tabulate>=0.9",
+    "python-dotenv>=1.0",
+    "rich>=13.0",
+]
+
+[project.scripts]
+screen   = "framework.cli.screen:main"
+analyze  = "framework.cli.analyze:main"
+signals  = "framework.cli.signals:main"
+order    = "framework.cli.order:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["framework"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
