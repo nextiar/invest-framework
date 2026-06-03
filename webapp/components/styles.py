@@ -14,18 +14,28 @@ html, body, [class*="css"] {
 
 /* ── Hide Streamlit chrome ─────────────────────────── */
 footer, #MainMenu { visibility: hidden; }
-[data-testid="stToolbar"],
+/* IMPORTANT: do NOT hide the whole stToolbar — the sidebar-expand button
+   lives inside it. Hide only the deploy / menu / status sub-items. */
 [data-testid="stStatusWidget"],
 [data-testid="stMainMenuButton"],
+[data-testid="stAppDeployButton"],
 [data-testid="stToolbarActions"] { display: none !important; }
 
-/* Sidebar toggle buttons — styled nicely */
-[data-testid="stExpandSidebarButton"] button,
-[data-testid="stSidebarCollapseButton"] button {
+/* Keep the sidebar expand / collapse controls visible and clickable */
+[data-testid="stToolbar"] { display: flex !important; }
+[data-testid="stExpandSidebarButton"],
+[data-testid="stSidebarCollapseButton"] {
+    visibility: visible !important;
+}
+/* Collapsed-state expand button → clear white pill so it's easy to find */
+[data-testid="stExpandSidebarButton"] {
     background: #FFFFFF !important;
-    border-radius: 50% !important;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.14) !important;
     border: 1px solid #E5E5EA !important;
+    border-radius: 50% !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12) !important;
+    color: #1D1D1F !important;
+}
+[data-testid="stSidebarCollapseButton"] button {
     color: #1D1D1F !important;
 }
 .block-container {
