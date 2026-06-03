@@ -133,6 +133,26 @@ def macd_chart(macd_line: pd.Series, signal_line: pd.Series, histogram: pd.Serie
     return fig
 
 
+# ── 6. Index area chart (Home dashboard) ──────────────────────────────────────
+
+def index_area_chart(series: pd.Series, title: str = "", up: bool = True) -> go.Figure:
+    """Smooth area line for a market index, auto-zoomed to the data range."""
+    color = GREEN if up else RED
+    fill  = "rgba(52,199,89,0.10)" if up else "rgba(255,59,48,0.10)"
+    fig = go.Figure(go.Scatter(
+        x=series.index, y=series.values, mode="lines",
+        line=dict(color=color, width=2),
+        fill="tozeroy", fillcolor=fill,
+        hovertemplate="%{x|%Y-%m-%d}<br><b>%{y:,.2f}</b><extra></extra>",
+        showlegend=False,
+    ))
+    _apply(fig, title)
+    lo, hi = float(series.min()), float(series.max())
+    pad = (hi - lo) * 0.12 or 1.0
+    fig.update_layout(height=300, yaxis=dict(**THEME["yaxis"], range=[lo - pad, hi + pad]))
+    return fig
+
+
 # ── 5. Screener scatter ───────────────────────────────────────────────────────
 
 def screener_scatter(df: pd.DataFrame) -> go.Figure:

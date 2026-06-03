@@ -28,35 +28,66 @@ st.markdown("<hr>", unsafe_allow_html=True)
 # ── Market indices ────────────────────────────────────────────────────────────
 st.markdown('<p class="section-header">Market Overview</p>', unsafe_allow_html=True)
 
-@st.cache_data(ttl=300)
+INDICES = [
+    ("KS11",    "KOSPI"),
+    ("KQ11",    "KOSDAQ"),
+    ("KS200",   "KOSPI 200"),
+    ("USD/KRW", "USD/KRW"),
+]
+
+@st.cache_data(ttl=300, show_spinner=False)
 def get_index_data():
     from framework.data import FDRClient
     fdr = FDRClient()
     results = {}
-    for symbol, label in [("KS11", "KOSPI"), ("KQ11", "KOSDAQ"), ("USD/KRW", "USD/KRW")]:
+    for symbol, label in INDICES:
         try:
             df = fdr.price(symbol, start="2025-01-01")
-            if not df.empty:
-                df.columns = [c.title() for c in df.columns]
-                latest = df["Close"].iloc[-1]
-                prev   = df["Close"].iloc[-2] if len(df) > 1 else latest
-                pct    = (latest - prev) / prev * 100
-                results[label] = (latest, pct)
+            df.columns = [c.title() for c in df.columns]
+            close = df["Close"].dropna()          # drop NaN rows → fixes nan% bug
+            if close.empty:
+                results[label] = None
+                continue
+            latest = float(close.iloc[-1])
+            prev   = float(close.iloc[-2]) if len(close) > 1 else latest
+            pct    = (latest - prev) / prev * 100 if prev else 0.0
+            results[label] = {"value": latest, "pct": pct, "series": close}
         except Exception:
-            results[label] = (None, None)
+            results[label] = None
     return results
 
 with st.spinner("Loading market data…"):
     indices = get_index_data()
 
 cols = st.columns(len(indices))
-for col, (label, (val, pct)) in zip(cols, indices.items()):
+for col, (label, data) in zip(cols, indices.items()):
     with col:
-        if val is not None:
-            delta_str = f"{pct:+.2f}%" if pct is not None else None
-            st.metric(label=label, value=f"{val:,.2f}", delta=delta_str)
+        if data is not None:
+            st.metric(label=label, value=f"{data['value']:,.2f}",
+                      delta=f"{data['pct']:+.2f}%")
         else:
             st.metric(label=label, value="—")
+
+# ── Index trend chart ─────────────────────────────────────────────────────────
+valid = {k: v for k, v in indices.items() if v is not None}
+if valid:
+    sel_col, per_col = st.columns([2, 3])
+    with sel_col:
+        sel_index = st.selectbox("Index", list(valid.keys()), index=0,
+                                 label_visibility="collapsed")
+    with per_col:
+        period = st.radio("Period", ["1M", "3M", "6M", "1Y"], index=2,
+                          horizontal=True, label_visibility="collapsed")
+    ndays  = {"1M": 21, "3M": 63, "6M": 126, "1Y": 252}[period]
+    series = valid[sel_index]["series"].tail(ndays)
+    win_pct = ((series.iloc[-1] - series.iloc[0]) / series.iloc[0] * 100
+               if len(series) > 1 else 0.0)
+    from webapp.components.charts import index_area_chart
+    st.plotly_chart(
+        index_area_chart(series, title=f"{sel_index} · {period}  ({win_pct:+.1f}%)",
+                         up=win_pct >= 0),
+        use_container_width=True,
+    )
 
 st.markdown("<hr>", unsafe_allow_html=True)
 
