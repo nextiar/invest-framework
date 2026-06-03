@@ -165,33 +165,26 @@ else:
     </div>
     """, unsafe_allow_html=True)
 
-# ── Navigation hint ───────────────────────────────────────────────────────────
+# ── Feature navigation (clickable shortcuts) ──────────────────────────────────
 st.markdown("<br>", unsafe_allow_html=True)
-st.markdown("""
-<div style="display:flex;gap:1rem;flex-wrap:wrap;">
-    <div style="flex:1;min-width:160px;background:#FFFFFF;border-radius:16px;padding:1.2rem;
-                box-shadow:0 2px 8px rgba(0,0,0,0.06);text-align:center">
-        <div style="font-size:1.5rem">📊</div>
-        <div style="font-weight:600;margin:0.3rem 0;color:#1D1D1F">Signals</div>
-        <div style="font-size:0.82rem;color:#86868B">BUY / SELL / WATCH ranked list</div>
-    </div>
-    <div style="flex:1;min-width:160px;background:#FFFFFF;border-radius:16px;padding:1.2rem;
-                box-shadow:0 2px 8px rgba(0,0,0,0.06);text-align:center">
-        <div style="font-size:1.5rem">🔬</div>
-        <div style="font-weight:600;margin:0.3rem 0;color:#1D1D1F">Analyze</div>
-        <div style="font-size:0.82rem;color:#86868B">Deep-dive charts + fundamentals</div>
-    </div>
-    <div style="flex:1;min-width:160px;background:#FFFFFF;border-radius:16px;padding:1.2rem;
-                box-shadow:0 2px 8px rgba(0,0,0,0.06);text-align:center">
-        <div style="font-size:1.5rem">🔎</div>
-        <div style="font-weight:600;margin:0.3rem 0;color:#1D1D1F">Screener</div>
-        <div style="font-size:0.82rem;color:#86868B">Filter the whole market</div>
-    </div>
-    <div style="flex:1;min-width:160px;background:#FFFFFF;border-radius:16px;padding:1.2rem;
-                box-shadow:0 2px 8px rgba(0,0,0,0.06);text-align:center">
-        <div style="font-size:1.5rem">💼</div>
-        <div style="font-weight:600;margin:0.3rem 0;color:#1D1D1F">Portfolio</div>
-        <div style="font-size:0.82rem;color:#86868B">Holdings &amp; P&amp;L tracker</div>
-    </div>
-</div>
-""", unsafe_allow_html=True)
+st.markdown('<p class="section-header">Explore Features</p>', unsafe_allow_html=True)
+
+NAV_CARDS = [
+    ("pages/1_Signals.py",   "📊", "Signals",   "BUY / SELL / WATCH ranked list"),
+    ("pages/2_Analyze.py",   "🔬", "Analyze",   "Deep-dive charts + fundamentals"),
+    ("pages/3_Screener.py",  "🔎", "Screener",  "Filter the whole market"),
+    ("pages/4_Portfolio.py", "💼", "Portfolio", "Holdings &amp; P&amp;L tracker"),
+]
+
+nav_cols = st.columns(len(NAV_CARDS))
+for col, (path, icon, name, desc) in zip(nav_cols, NAV_CARDS):
+    with col:
+        st.markdown(f"""
+        <div class="nav-card">
+            <div class="nav-card-icon">{icon}</div>
+            <div class="nav-card-name">{name}</div>
+            <div class="nav-card-desc">{desc}</div>
+        </div>
+        """, unsafe_allow_html=True)
+        if st.button(f"Open {name}  →", key=f"nav_{name}", use_container_width=True):
+            st.switch_page(path)

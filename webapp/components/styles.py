@@ -39,7 +39,7 @@ footer, #MainMenu { visibility: hidden; }
     color: #1D1D1F !important;
 }
 .block-container {
-    padding-top: 2rem;
+    padding-top: 4.5rem;   /* clear the 60px fixed header so the top nav isn't clipped */
     padding-bottom: 2rem;
     max-width: 1200px;
 }
@@ -164,6 +164,26 @@ hr {
 .conf-bar-fill-buy  { background: #34C759; border-radius: 4px; height: 6px; }
 .conf-bar-fill-sell { background: #FF3B30; border-radius: 4px; height: 6px; }
 .conf-bar-fill-watch{ background: #FF9F0A; border-radius: 4px; height: 6px; }
+
+/* ── Feature navigation cards (Home) ───────────────── */
+.nav-card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 1.3rem 1rem 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    text-align: center;
+    margin-bottom: 0.6rem;
+    transition: box-shadow 0.2s ease, transform 0.15s ease;
+}
+.nav-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+    transform: translateY(-2px);
+}
+.nav-card-icon { font-size: 1.8rem; line-height: 1; }
+.nav-card-name { font-weight: 600; color: #1D1D1F; margin: 0.4rem 0 0.2rem; }
+.nav-card-desc {
+    font-size: 0.8rem; color: #86868B; line-height: 1.3; min-height: 2.1em;
+}
 
 /* ── Section headers ───────────────────────────────── */
 .section-header {
